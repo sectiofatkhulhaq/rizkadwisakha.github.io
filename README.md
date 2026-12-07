@@ -1,6 +1,6 @@
 # Rizka Dwi Sakha, portfolio
 
-Personal website of Rizka Dwi Sakha, network engineer in Jakarta. Plain HTML, CSS and JavaScript: no build step, no dependencies.
+Personal website of Rizka Dwi Sakha, network engineer in Jakarta. Plain HTML, CSS and JavaScript: no build step. Three.js and Matter.js are included in `js/`.
 
 ## Publish with GitHub Pages
 
@@ -14,12 +14,15 @@ Open `index.html` in a browser, or run `python3 -m http.server` and visit http:/
 
 ## Where to edit
 
+After changing CSS or JavaScript, raise `?v=4` in `index.html` so visitors get the new file.
+
 | What | Where |
 | --- | --- |
 | Text, jobs, projects, contact | `index.html` |
-| Colours for light and dark mode | top of `css/style.css` |
-| Photo captions, map cities, skills | `js/main.js` |
+| Colours for night and morning | top of `css/style.css` |
+| Globe, bow, satellite | `js/scene.js` |
+| Photo captions, skills, lab | `js/main.js` |
 | Photos | `img/` |
 | CV | `cv/` |
 
-Map outline: Natural Earth. Fonts: Unbounded and Figtree (SIL Open Font License)..
+Map data: Natural Earth. 3D: Three.js (MIT). Physics: Matter.js (MIT). Fonts: Gabarito and Plus Jakarta Sans (SIL Open Font License).
