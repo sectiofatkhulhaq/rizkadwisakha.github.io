@@ -22,4 +22,4 @@ Open `index.html` in a browser, or run `python3 -m http.server` and visit http:/
 | Photos | `img/` |
 | CV | `cv/` |
 
-Map outline: Natural Earth. Fonts: Unbounded and Figtree (SIL Open Font License).
+Map outline: Natural Earth. Fonts: Unbounded and Figtree (SIL Open Font License)..
