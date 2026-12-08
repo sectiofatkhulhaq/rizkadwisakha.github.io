@@ -17,6 +17,9 @@ const go=()=>{const r=room();if(location.hash==='#contact')talk(1);if(r===now)re
 /* contact drawer */
 const dT=$('#talk'),talk=o=>{if(o&&!dT.open)dT.showModal();else if(!o)dT.close()};document.addEventListener('click',e=>{if(e.target.closest('[data-talk]'))talk(1)});dT.onclick=e=>{if(e.target===dT||e.target.closest('[data-x]'))talk(0)};
 const num=['62','896','7796','6078'];$('#tel').onclick=e=>{const a=document.createElement('a');a.href='tel:+'+num.join('');a.textContent='+'+num.join(' ');e.target.replaceWith(a);a.focus()};
+/* resume and time in the current role */
+const dC=$('#cv');document.addEventListener('click',e=>{if(e.target.closest('[data-cv]'))dC.showModal();if(e.target.closest('[data-print]'))print()});dC.onclick=e=>{if(e.target===dC||e.target.closest('[data-x]'))dC.close()};
+$$('[data-since]').forEach(e=>{const[y,m]=e.dataset.since.split('-').map(Number),d=new Date(),n=(d.getFullYear()-y)*12+d.getMonth()+2-m,a=n/12|0,b=n%12;e.textContent=[a&&a+(a>1?' years':' year'),b&&b+(b>1?' months':' month')].filter(Boolean).join(' ')+' so far'});
 /* tiles that open in place: projects and lab */
 const Z={};['projects','lab'].forEach(k=>{const P=$('#p-'+k),grid=P.querySelector('.tiles'),z=P.querySelector('.zoom'),tiles=[...grid.children],arts=[...z.querySelectorAll(':scope>article')];let at=-1;
   const show=i=>{arts.forEach((x,j)=>x.hidden=j!==i);z.querySelector('.bar span').textContent=`${i+1} of ${arts.length}`};
@@ -179,10 +182,10 @@ const K={Networking:{'LAN & WAN':'sdd rri cisco','IP & VLAN':'sdd','OSPF, EIGRP,
  mk('root','root','<img src="img/about.jpg" alt="Rizka">','div');D.forEach((d,i)=>{const n=mk('d'+i,'dom',`<span>${d}<small>${Object.keys(K[d]).length} skills</small></span><i class="plus"></i>`);n.e.setAttribute('aria-expanded','false');n.e.onclick=()=>{od=od===i?-1:i;ol='';lay()}});
  const edge=[];
  const lay=jump=>{const W=box.clientWidth,H=box.clientHeight;if(!W)return;edge.length=0;const put=(id,x,y,s=1)=>{const n=N.get(id);n.w=n.e.offsetWidth;n.h=n.e.offsetHeight;n.tx=x;n.ty=y;n.ts=s;return n},keep=new Set(['root',...D.map((_,i)=>'d'+i)]);
-  $('#sk-h').textContent=od<0?'Open a domain to see its skills.':ol?'Select another skill, or close the domain to go back.':'Select a skill to trace it to the work behind it.';
+  $('#sk-h').textContent=od<0?'Open a domain to see its skills.':ol?'Select another skill, or close the domain to go back.':'A green dot marks skills from my current job. Select one to trace it.';
   if(od<0){put('root',W/2,H/2);D.forEach((d,i)=>{const a=-Math.PI/2+i*2*Math.PI/D.length;put('d'+i,W/2+Math.cos(a)*Math.min(W*.33,430),H/2+Math.sin(a)*(H/2-38));edge.push(['root','d'+i,'r'])})}
   else{put('root',56,H/2,.8);const dx=W*.235;D.forEach((d,i)=>{put('d'+i,dx,H*(i+.5)/D.length,i===od?1:.9);edge.push(['root','d'+i,i===od?'h':'q'])});
-   const L=Object.entries(K[D[od]]),gap=Math.min(62,H/L.length),y0=H/2-gap*(L.length-1)/2;L.forEach(([n,u],i)=>{const id='l'+od+'-'+i;keep.add(id);let o=N.get(id);if(!o){const p=N.get('d'+od);o=mk(id,'leaf',n.replace('&','&amp;'));o.x=p.x;o.y=p.y;o.new=false;o.e.onclick=()=>{ol=ol===id?'':id;lay()}}put(id,W*.54,y0+i*gap);o.e.classList.toggle('on',id===ol);o.e.setAttribute('aria-pressed',id===ol);edge.push(['d'+od,id,id===ol?'h':'r']);
+   const L=Object.entries(K[D[od]]),gap=Math.min(62,H/L.length),y0=H/2-gap*(L.length-1)/2;L.forEach(([n,u],i)=>{const id='l'+od+'-'+i;keep.add(id);let o=N.get(id);if(!o){const p=N.get('d'+od);o=mk(id,'leaf'+(u.includes('sdd')?' day':''),n.replace('&','&amp;'));o.x=p.x;o.y=p.y;o.new=false;o.e.onclick=()=>{ol=ol===id?'':id;lay()}}put(id,W*.54,y0+i*gap);o.e.classList.toggle('on',id===ol);o.e.setAttribute('aria-pressed',id===ol);edge.push(['d'+od,id,id===ol?'h':'r']);
     if(id===ol){const v=u.split(' '),g2=Math.min(86,H/v.length),z=clamp(y0+i*gap,g2*(v.length-1)/2+34,H-g2*(v.length-1)/2-34);v.forEach((k,j)=>{const q='e'+k;keep.add(q);let t=N.get(q);if(!t){t=mk(q,'ev',`<small>${U[k][1]}</small><b>${U[k][0]}</b>`,'div');t.x=o.x;t.y=o.y;t.new=false}put(q,W*.845,z+(j-(v.length-1)/2)*g2);edge.push([id,q,'h'])})}})}
   D.forEach((_,i)=>{const e=N.get('d'+i).e;e.classList.toggle('on',i===od);e.setAttribute('aria-expanded',i===od)});
   N.forEach((n,id)=>{if(!keep.has(id)){n.e.remove();N.delete(id)}else if(n.new||jump||calm){n.x=n.tx;n.y=n.ty;n.s=n.ts;n.new=false}});cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(tick)};
