@@ -14,7 +14,7 @@ Open `index.html` in a browser, or run `python3 -m http.server` and visit http:/
 
 ## Where to edit
 
-After changing CSS or JavaScript, raise `?v=6` in `index.html` so visitors get the new file.
+After changing CSS or JavaScript, raise `?v=7` in `index.html` so visitors get the new file.
 
 | What | Where |
 | --- | --- |
